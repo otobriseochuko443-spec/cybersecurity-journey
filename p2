@@ -1,0 +1,35 @@
+1. How does Tailscale authenticate users?
+
+Tailscale does not check passwords itself. It sends the login to an identity provider (Google, Microsoft, Apple, GitHub, Okta, OneLogin, or a custom OpenID Connect provider). The provider proves who the user is and Tailscale trusts that result. Tailscale has no passwords of its own and does not allow sign-up with just an email address. MFA is enforced at the identity provider. Confirmed (Tailscale docs).
+
+2. What is the difference between an email provider and an identity provider?
+
+An email provider hosts mailboxes and sends and receives mail (Zoho, in our case). An identity provider verifies who a person is and gives other applications a signed confirmation, which is what Tailscale needs. One company can do both, but they are separate roles. Confirmed.
+
+3. What are the differences between OAuth 2.0, OpenID Connect and SAML?
+
+• OAuth 2.0 lets an app get limited access to resources on a user's behalf. It is for permission, not login.
+• OpenID Connect adds login on top of OAuth 2.0 using an ID token. Tailscale uses this.
+• SAML is an older, separate login standard based on XML. It is common in company single sign-on.
+
+Confirmed from vendor explainers (Okta, Ping, Oracle). I have not yet read the official specifications.
+
+4. Why may an Omfeonix email hosted by Zoho not be recognised by Google or Microsoft?
+
+Google and Microsoft only recognise an address if an account exists under it. A mailbox at Zoho does not create one. The earlier claim was only partly right, because Google allows an account to be created with a non-Gmail address. Tailscale links company domains to Google Workspace or Microsoft Entra. A custom domain without those is treated as a shared domain. Zoho does work with Tailscale as a custom OIDC provider, but that needs proof of domain ownership. Confirmed for Google and Tailscale. Microsoft is not verified.
+
+5. What is the difference between machine sharing and full network membership?
+
+Sharing gives one person access to one machine and nothing else. That machine can receive connections but cannot start them. Full membership puts the person inside the network, with access controlled by policy rules. Confirmed.
+
+6. Why can the intern see the Omfeonix machine, but the supervisor cannot see the intern's desktop as a normal member device?
+
+Sharing works one way. The intern sees the shared machine, while the owner only learns the intern's email and avatar. The intern's desktop most likely sits in the intern's own tailnet, not the Omfeonix one. The mechanism is confirmed. That this is the cause is an assumption to check.
+
+7. Why does QuikExpense remain inaccessible after accepting the invitation?
+
+Accepting a share does not open every application. Access depends on the owner's policy rules, and only the shared machine is exposed. Likely causes:
+
+• No rule lets the intern reach the QuikExpense port.
+• QuikExpense runs on a different machine.
+• The full MagicDNS name was not used.
