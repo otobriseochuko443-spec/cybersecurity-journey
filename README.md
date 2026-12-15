@@ -198,13 +198,4 @@ The exact cause of the QuikExpense failure remains unverified and requires admin
 
 The safest immediate approach is to retain the authorised personal Gmail identity, preserve the existing configuration and request verification from the relevant administrators before making changes.
 
-15. Official technical references
-These are the primary sources used to verify the investigation:
-1. Tailscale – Understanding Tailscale Identity.
-2. Tailscale – Supported Identity Providers.
-3. Tailscale – Inviting Users vs Sharing a Device.
-4. Tailscale – Access Control.
-5. Microsoft – Authentication vs Authorization.
-6. Microsoft – OpenID Connect.
-7. IETF – OAuth 2.0 Specification.
-8. Zoho – SAML Authentication.
+
